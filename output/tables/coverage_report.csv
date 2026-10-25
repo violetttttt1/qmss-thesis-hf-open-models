@@ -1,0 +1,9 @@
+metric,value
+n_models_total,842310.0
+n_models_with_any_base,398399.0
+share_with_any_base,0.4729838183091736
+share_derivative_adapter,0.11843145635217438
+share_derivative_finetune,0.21085586066887488
+share_derivative_merge,0.003983094110244447
+share_derivative_plain,0.027032802649855754
+share_derivative_quantized,0.11268060452802413

@@ -1,0 +1,4 @@
+var1,var2,pearson_r,p_value,n
+new_deriv,log_cum_prev,0.32795919489556746,0.0,21917
+new_deriv,base_age_months,0.015451343400876045,0.02216762304467925,21917
+log_cum_prev,base_age_months,0.24858506899531518,6.17532764303815e-306,21917

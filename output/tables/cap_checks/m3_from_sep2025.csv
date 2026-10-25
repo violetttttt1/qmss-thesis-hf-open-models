@@ -1,0 +1,2 @@
+variant,model,family,variable,coef,se_clustered_by_base,p_value,ci95_low,ci95_high,IRR,IRR_ci95_low,IRR_ci95_high,converged,n_obs,n_bases,extra_controls,note
+CAP_fromSep2025,M3,Poisson(PPML),log_cum_prev,-0.024030907530875827,0.04797666944687224,0.6164503953715403,-0.11806517964674543,0.07000336458499376,0.9762555356434974,0.8886381296075649,1.0725117898052194,True,10449,932,,

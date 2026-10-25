@@ -1,0 +1,11 @@
+metric,value
+panel_rows,21917
+n_bases,932
+months_span,2022-03..2026-09
+share_zero_new_deriv,0.568919103891956
+mean_new_deriv,6.206506364922206
+var_new_deriv,804.2700014688975
+var_over_mean,129.58497972618744
+max_new_deriv,1332
+mean_log_cum_prev,1.860035962389741
+share_base_not_in_data,0.1429483962221107

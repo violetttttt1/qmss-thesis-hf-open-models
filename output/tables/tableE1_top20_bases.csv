@@ -1,0 +1,21 @@
+base_id,publisher,publisher_source,creation_month,creation_month_source,total_finetunes
+lerobot/smolvla_base,lerobot,author field in snapshot,2025-06,base model's own createdAt,8146
+unsloth/Qwen2.5-7B-Instruct,unsloth,author field in snapshot,2024-09,base model's own createdAt,4082
+distilbert/distilbert-base-uncased,distilbert,author field in snapshot,2022-03,base model's own createdAt,3528
+Qwen/Qwen2.5-7B-Instruct,Qwen,author field in snapshot,2024-09,base model's own createdAt,2438
+Qwen/Qwen3-4B-Instruct-2507,Qwen,author field in snapshot,2025-08,base model's own createdAt,2179
+Qwen/Qwen3-8B,Qwen,author field in snapshot,2025-04,base model's own createdAt,2147
+meta-llama/Llama-3.1-8B-Instruct,meta-llama,org prefix of base_id (base not in snapshot),,base not in snapshot,1850
+meta-llama/Llama-3.2-3B-Instruct,meta-llama,org prefix of base_id (base not in snapshot),,base not in snapshot,1684
+google-bert/bert-base-uncased,google-bert,author field in snapshot,2022-03,base model's own createdAt,1475
+unsloth/Meta-Llama-3.1-8B-Instruct,unsloth,author field in snapshot,2024-07,base model's own createdAt,1233
+Qwen/Qwen3-0.6B,Qwen,author field in snapshot,2025-04,base model's own createdAt,1205
+Qwen/Qwen2.5-1.5B-Instruct,Qwen,author field in snapshot,2024-09,base model's own createdAt,1200
+google/gemma-3-270m-it,google,org prefix of base_id (base not in snapshot),,base not in snapshot,1174
+Qwen/Qwen3-4B,Qwen,author field in snapshot,2025-04,base model's own createdAt,1172
+openai/whisper-small,openai,author field in snapshot,2022-09,base model's own createdAt,1138
+Qwen/Qwen3-1.7B,Qwen,author field in snapshot,2025-04,base model's own createdAt,1132
+Qwen/Qwen3.5-9B,Qwen,author field in snapshot,2026-02,base model's own createdAt,1125
+FacebookAI/xlm-roberta-base,FacebookAI,author field in snapshot,2022-03,base model's own createdAt,1060
+Qwen/Qwen2.5-3B-Instruct,Qwen,author field in snapshot,2024-09,base model's own createdAt,1032
+unsloth/gemma-3-4b-it,unsloth,author field in snapshot,2025-03,base model's own createdAt,1011

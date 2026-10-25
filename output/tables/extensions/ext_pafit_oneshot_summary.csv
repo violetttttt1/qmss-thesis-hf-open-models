@@ -1,0 +1,12 @@
+quantity,value
+alpha_attachment_exponent,1.033917
+ci95_low,0.9815938
+ci95_high,1.08624
+alpha_no_sd_variant,1.3
+alpha_no_sd_ci95_low,1.22
+alpha_no_sd_ci95_high,1.38
+n_edges,177637
+n_nodes,190128
+estimator,PAFit_oneshot (PAFit 1.2.11, defaults M=10 S=5 loop=5 G=1000)
+runtime_seconds,6886
+source,output/pafit_oneshot_stdout.log (estimation completed; the wrapper script's final data.frame step failed on a missing var_alpha field and the RDS was not saved - values transcribed verbatim from the log)

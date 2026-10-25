@@ -1,0 +1,2 @@
+n_obs,n_bases,n_months,r_squared,adj_r_squared,sd_log_cum_prev_raw,sd_residual_ddof1,sd_residual_dof_adjusted,ratio_resid_sd_to_raw_sd
+21917,932,55,0.861640948617998,0.8551298566677199,1.807714139209624,0.6724090388150007,0.688048733558654,0.371966465399775
