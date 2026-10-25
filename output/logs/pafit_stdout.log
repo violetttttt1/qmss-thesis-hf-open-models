@@ -1,0 +1,10 @@
+PAFit version: 1.2.11 
+R version: R version 4.3.3 (2024-02-29) 
+edgelist rows: 177637 
+An object of class PAFit_net containing a dynamic network
+Type: directed
+Number of unique time points: 1183
+Number of nodes: 190128
+Number of edges: 177637
+computing statistics...
+estimating (joint_estimate: alpha + fitness)...

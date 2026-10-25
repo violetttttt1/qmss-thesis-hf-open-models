@@ -1,0 +1,48 @@
+./scripts/fu_common.py:35: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  models.drop_duplicates("modelId").set_index("modelId")["created_dt"].dt.to_period("M")
+FU [FU3_allbases]: types=['finetune'], thr=1: 18,371 bases, 174,649 relation rows
+FU [FU3_allbases]: panel rows=211,799, bases=18,371
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: divide by zero encountered in log
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: invalid value encountered in multiply
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3706: RuntimeWarning: divide by zero encountered in scalar divide
+  size = 1 / alpha * mu**Q
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3707: RuntimeWarning: invalid value encountered in divide
+  prob = size / (size + mu)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3708: RuntimeWarning: invalid value encountered in subtract
+  coeff = gamma_ln(size + endog) - gamma_ln(endog + 1) - gamma_ln(size)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3785: RuntimeWarning: divide by zero encountered in scalar divide
+  a1 = 1 / alpha * mu**Q
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3786: RuntimeWarning: invalid value encountered in divide
+  prob = a1 / (a1 + mu)  # a1 aka "size" in _ll_nbin
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3800: RuntimeWarning: invalid value encountered in subtract
+  dgpart = digamma(y + a1) - digamma(a1)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3801: RuntimeWarning: invalid value encountered in multiply
+  dparams = exog * a1 * (y - mu) / (mu + a1)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3801: RuntimeWarning: invalid value encountered in divide
+  dparams = exog * a1 * (y - mu) / (mu + a1)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3802: RuntimeWarning: divide by zero encountered in scalar power
+  da1 = -(alpha**-2)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3997: RuntimeWarning: overflow encountered in exp
+  return np.exp(linpred)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3804: RuntimeWarning: invalid value encountered in divide
+  dgpart + np.log(a1) - np.log(a1 + mu) - (y - mu) / (a1 + mu)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: divide by zero encountered in log
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: invalid value encountered in multiply
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: HessianInversionWarning: Inverting hessian failed, no bse or cov_params available
+  mlefit = super().fit(
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: divide by zero encountered in log
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: invalid value encountered in multiply
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+  FU3_allbases: M1=0.9496 M2=0.9645
+FU3: M1/M2 written
+  FU3_allbases: sparse L-BFGS design 211,799 x 18,426, nnz=759,679
+  sparse L-BFGS: success=False nit=300
+  FU3_allbases: M3(sparse)=-0.0211 se=0.0378
+FU3: M3 written

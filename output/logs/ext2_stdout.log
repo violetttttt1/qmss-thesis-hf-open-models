@@ -1,0 +1,38 @@
+EXT powerlaw: all bases n=18,371; main n=932
+EXT powerlaw: package version=2.0.0
+EXT powerlaw all_18371: xmin=1.0 alpha=1.9213 R_lognormal=-1.122 (p=0.262), R_exp=20.676 (p=5.65e-95)
+EXT powerlaw main_932: xmin=22.0 alpha=1.8517 R_lognormal=-2.439 (p=0.0147), R_exp=6.157 (p=7.41e-10)
+EXT hub: huggingface_hub version=2.1.1
+EXT hub: sampled 30 bases (seed 20261007)
+EXT hub: HuggingFaceTB/SmolLM3-3B: snapshot=149, live=168
+EXT hub: LiquidAI/LFM2-8B-A1B: snapshot=28, live=25
+EXT hub: Qwen/Qwen2.5-7B-Instruct-1M: snapshot=23, live=51
+EXT hub: Qwen/Qwen2.5-Coder-1.5B: snapshot=44, live=68
+EXT hub: Qwen/Qwen2.5-Math-7B: snapshot=648, live=1032
+EXT hub: Qwen/Qwen3-14B: snapshot=292, live=367
+EXT hub: Qwen/Qwen3-ASR-0.6B: snapshot=67, live=79
+EXT hub: Qwen/Qwen3.5-2B: snapshot=472, live=596
+EXT hub: Snowflake/snowflake-arctic-embed-m-v2.0: snapshot=25, live=36
+EXT hub: answerdotai/ModernBERT-base: snapshot=901, live=1566
+EXT hub: facebook/mbart-large-50-one-to-many-mmt: snapshot=40, live=6
+EXT hub: facebook/mms-300m: snapshot=75, live=67
+EXT hub: facebook/wav2vec2-large-xlsr-53: snapshot=150, live=407
+EXT hub: facebook/wav2vec2-xls-r-1b: snapshot=44, live=139
+EXT hub: google-bert/bert-base-multilingual-uncased: snapshot=97, live=1836
+EXT hub: google/gemma-3n-E2B-it: snapshot=27, live=38
+EXT hub: google/gemma-3n-E4B-it: snapshot=27, live=59
+EXT hub: google/gemma-4-31B-it: snapshot=309, live=321
+EXT hub: google/siglip-so400m-patch14-384: snapshot=29, live=45
+EXT hub: klue/roberta-base: snapshot=178, live=498
+EXT hub: microsoft/DialoGPT-medium: snapshot=26, live=93
+EXT hub: mistralai/Mistral-Small-3.2-24B-Instruct-2506: snapshot=44, live=66
+EXT hub: moonshotai/Kimi-K2.6: snapshot=23, live=19
+EXT hub: nvidia/Cosmos-Predict2.5-2B: snapshot=22, live=24
+EXT hub: unsloth/Qwen2.5-14B-Instruct: snapshot=145, live=238
+EXT hub: unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit: snapshot=36, live=41
+EXT hub: unsloth/Qwen3-1.7B-unsloth-bnb-4bit: snapshot=293, live=335
+EXT hub: unsloth/gemma-2b-it-bnb-4bit: snapshot=22, live=118
+EXT hub: unsloth/gemma-3-4b-it-unsloth-bnb-4bit: snapshot=489, live=1122
+EXT hub: zai-org/GLM-4.5-Air: snapshot=37, live=39
+EXT hub: completed 30/30; mean diff=157.90, median ratio=1.470
+EXT batch part 2 done (powerlaw, live Hub check).

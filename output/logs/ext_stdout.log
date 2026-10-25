@@ -1,0 +1,44 @@
+EXT: main panel rows=21,917, bases=932
+EXT growth: rows with cum_prev>=1 = 14,621 of 21,917; bases=920
+EXT growth G1_noFE: coef=-0.2650 se=0.0249 p=1.67e-26
+EXT growth G2_monthFE: coef=-0.5629 se=0.0577 p=1.89e-22
+EXT growth G3_base+monthFE: coef=-1.9275 se=0.2230 p=5.49e-18
+EXT LPM: share any_new=1 = 0.4311; rows=21,917
+EXT LPM: coef=0.0083 se=0.0060 p=0.167
+FU [ext_adapter]: types=['adapter'], thr=20: 479 bases, 86,288 relation rows
+FU [ext_adapter]: panel rows=8,927, bases=479
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: HessianInversionWarning: Inverting hessian failed, no bse or cov_params available
+  mlefit = super().fit(
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  EXT_adapter: M1=0.6473 M2=0.6873
+  EXT_adapter: M3=-0.0947 se=0.0832
+EXT adapter: bases=479, rows=8,927
+FU [ext_quantized]: types=['quantized'], thr=20: 512 bases, 33,910 relation rows
+FU [ext_quantized]: panel rows=6,676, bases=512
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: HessianInversionWarning: Inverting hessian failed, no bse or cov_params available
+  mlefit = super().fit(
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  EXT_quantized: M1=0.1271 M2=-0.1962
+  EXT_quantized: M3=-0.2397 se=0.0305
+EXT quantized: bases=512, rows=6,676
+EXT meta: snapshot models with meta rows=842,310
+EXT textgen: main bases in snapshot=709 of 932 (not-in-data excluded=223)
+EXT textgen: bases with pipeline_tag=='text-generation' = 273
+EXT textgen: panel rows=5,612, bases=273
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: HessianInversionWarning: Inverting hessian failed, no bse or cov_params available
+  mlefit = super().fit(
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  EXT_textgen: M1=0.7197 M2=0.8165
+  EXT_textgen: M3=-0.0712 se=0.0724
+EXT downloads: Q3 threshold among in-data main bases = 887,612; bases >= Q3 = 178
+EXT downloads: panel rows=5,598, bases=178
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: HessianInversionWarning: Inverting hessian failed, no bse or cov_params available
+  mlefit = super().fit(
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  EXT_topq_downloads: M1=0.7382 M2=0.7397
+  EXT_topq_downloads: M3=0.0834 se=0.0487
+EXT batch part 1 done (growth, LPM, adapter/quantized, textgen, downloads).

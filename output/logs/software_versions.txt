@@ -1,0 +1,16 @@
+Software and package versions (thesis fill-in batch, 2026-10-22)
+OS: Linux-7.0.0-39-generic-x86_64-with-glibc2.39
+Python: 3.12.3 (./.venv/bin/python)
+pandas: 3.0.6
+numpy: 2.5.3
+scipy: 1.18.1
+statsmodels: 0.15.0
+matplotlib: 3.11.2
+pyarrow: 25.0.1
+pyyaml: 6.0.3
+huggingface_hub: see extensions output (live Hub check)
+Random seed: 20261007
+powerlaw (python): 2.0.0
+huggingface_hub: 2.1.1
+R: 4.3.3 (installed 2026-10-22 for PAFit; removed again by a runtime restart)
+PAFit (R package): 1.2.11

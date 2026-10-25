@@ -1,0 +1,400 @@
+Step 0: parquet files found = 5
+  train-00000-of-00005.parquet  284,054,631 bytes
+  train-00001-of-00005.parquet  278,073,451 bytes
+  train-00002-of-00005.parquet  277,876,036 bytes
+  train-00003-of-00005.parquet  277,917,579 bytes
+  train-00004-of-00005.parquet  279,727,946 bytes
+Step 0: full schema has 10 columns (incl. 'card')
+Step 0: loaded rows (card column skipped) = 842,310
+Step 0: wrote step0_summary.json; rows = 842,310
+Step 1: loaded 842,310 rows (modelId, tags, createdAt)
+Step 1: base_model tag entries found = 770,514
+Step 1: dropped 381,906 plain duplicates of typed relations
+Step 1: dropped 1,143 self-loops
+Step 1: models needing card fallback = 466,645
+Step 1: loaded 842,310 rows (modelId, tags, createdAt)
+Step 1: base_model tag entries found = 770,514
+Step 1: dropped 381,906 plain duplicates of typed relations
+Step 1: dropped 1,143 self-loops
+Step 1: models needing card fallback = 466,645
+Step 1: loaded 842,310 rows (modelId, tags, createdAt)
+Step 1: base_model tag entries found = 770,514
+Step 1: dropped 381,906 plain duplicates of typed relations
+Step 1: dropped 1,143 self-loops
+Step 1: models needing card fallback = 466,645
+Step 1: card fallback -> models with base_model=25,671, no base_model=438,682, yaml parse failures=2,292
+Step 1: relations rows = 410,315
+Step 1: unique derivatives = 398,399, unique bases = 50,856
+Step 1: rows by relation_type:
+    finetune: 177,637
+    adapter: 102,875
+    quantized: 94,973
+    plain: 22,907
+    merge: 11,923
+Step 1: wrote relations.csv + models_lean.parquet
+Step 2: total models in snapshot = 842,310
+Step 2: relation rows = 410,315
+Step 2: models with any base_model = 398,399 (47.30%)
+Step 2: wrote coverage_report.csv + top30_finetune_bases.csv
+Step 2 CHECKPOINT passed: coverage 47.30% >= 10%, continuing.
+Step 3: starting rows = 842,310
+Step 3: createdAt unparseable = 0
+Step 3: after dropping unparseable = 842,310
+Step 3: createdAt range (UTC) = 2022-03-02 23:29:04+00:00 .. 2026-10-06 21:36:37+00:00
+Step 3: months spanned = 56
+Step 3: dropped incomplete current month 2026-10: 14,258 rows
+Step 3: rows after dropping current month = 828,052
+Step 3: wrote models_lean.parquet (with created_dt, month) + models_per_month.csv
+Step 4: model rows = 828,052, duplicate modelId = 0
+Step 4: relation rows total = 410,315
+Step 4: finetune relation rows = 177,637
+Step 4: finetune rows after dropping derivatives w/o month = 174,649 (dropped 2,988)
+Step 4: unique finetune bases = 18,371
+Step 4 [main]: bases with >= 20 total finetune derivatives = 932
+Step 4: model rows = 828,052, duplicate modelId = 0
+Step 4: relation rows total = 410,315
+Step 4: finetune relation rows = 177,637
+Step 4: finetune rows after dropping derivatives w/o month = 174,649 (dropped 2,988)
+Step 4: unique finetune bases = 18,371
+Step 4 [main]: bases with >= 20 total finetune derivatives = 932
+Step 4 [main]: bases not in data (flagged) = 223, derivative-predates-base anomalies = 32
+Step 4 [main]: panel rows = 21,917, bases = 932, months span up to 2026-09
+Step 4 [t10]: bases with >= 10 total finetune derivatives = 1,532
+Step 4 [t10]: bases not in data (flagged) = 366, derivative-predates-base anomalies = 44
+Step 4 [t10]: panel rows = 33,030, bases = 1,532, months span up to 2026-09
+Step 4 [t50]: bases with >= 50 total finetune derivatives = 447
+Step 4 [t50]: bases not in data (flagged) = 81, derivative-predates-base anomalies = 21
+Step 4 [t50]: panel rows = 11,379, bases = 447, months span up to 2026-09
+Step 5: descriptives_summary
+    panel_rows: 21917
+    n_bases: 932
+    months_span: 2022-03..2026-09
+    share_zero_new_deriv: 0.568919103891956
+    mean_new_deriv: 6.206506364922206
+    var_new_deriv: 804.2700014688975
+    var_over_mean: 129.58497972618744
+    max_new_deriv: 1332
+    mean_log_cum_prev: 1.860035962389741
+    share_base_not_in_data: 0.1429483962221107
+Step 5: wrote 3 csv tables + 3 png figures
+M1 NB: coef=0.5499 se=0.0193 alpha=4.599 converged=True
+M2 PPML+monthFE: coef=0.7655 se=0.0602
+M1 NB: coef=0.5499 se=0.0193 alpha=4.599 converged=True
+M2 PPML+monthFE: coef=0.7655 se=0.0602
+M1 NB: coef=0.5499 se=0.0193 alpha=4.599 converged=True
+M2 PPML+monthFE: coef=0.7655 se=0.0602
+M3 PPML+base+monthFE (two-step): coef=-0.0069 se=0.0412
+Step 6: wrote regression_table.csv + regression_table.md
+Step 6: NB alpha = 4.599 (overdispersion confirmed)
+Step 7 [R1_all_types]: types=['finetune', 'quantized', 'adapter', 'merge'], threshold=20: 1,702 bases, 277,067 relation rows
+  R1_all_types_t20: M1=0.7222 M2=0.7412
+  R2_threshold_10: M1=0.5634 M2=0.8054
+  R3_threshold_50: M1=0.6816 M2=0.7086
+R4 dropping top-5: ['lerobot/smolvla_base', 'unsloth/Qwen2.5-7B-Instruct', 'distilbert/distilbert-base-uncased', 'Qwen/Qwen2.5-7B-Instruct', 'Qwen/Qwen3-4B-Instruct-2507']
+  R4_drop_top5: M1=0.6396 M2=0.6156
+  R5_drop_first3mo: M1=0.8439 M2=0.9211
+skip R1_all_types_t20
+skip R2_threshold_10
+skip R3_threshold_50
+R4 dropping top-5: ['lerobot/smolvla_base', 'unsloth/Qwen2.5-7B-Instruct', 'distilbert/distilbert-base-uncased', 'Qwen/Qwen2.5-7B-Instruct', 'Qwen/Qwen3-4B-Instruct-2507']
+skip R4_drop_top5
+skip R5_drop_first3mo
+M1 NB: coef=0.5499 se=0.0193 alpha=4.599 converged=True
+    dropping 2 month dummies with zero total new_deriv: ['2022-06', '2022-08']
+M2 PPML+monthFE: coef=0.7655 se=0.0601
+M3 PPML+base+monthFE (two-step): coef=-0.0069 se=0.0412
+Step 6: wrote regression_table.csv + regression_table.md
+Step 6: NB alpha = 4.599 (overdispersion confirmed)
+    dropping 2 month dummies with zero total new_deriv: ['2022-06', '2022-08']
+  R1_all_types_t20: M1=0.7222 M2=0.7412
+    dropping 2 month dummies with zero total new_deriv: ['2022-06', '2022-08']
+  R2_threshold_10: M1=0.5634 M2=0.8054
+    dropping 2 month dummies with zero total new_deriv: ['2022-06', '2022-08']
+  R3_threshold_50: M1=0.6816 M2=0.7086
+R4 dropping top-5: ['lerobot/smolvla_base', 'unsloth/Qwen2.5-7B-Instruct', 'distilbert/distilbert-base-uncased', 'Qwen/Qwen2.5-7B-Instruct', 'Qwen/Qwen3-4B-Instruct-2507']
+    dropping 2 month dummies with zero total new_deriv: ['2022-06', '2022-08']
+  R4_drop_top5: M1=0.6396 M2=0.6156
+    dropping 2 month dummies with zero total new_deriv: ['2022-06', '2022-08']
+  R5_drop_first3mo: M1=0.8439 M2=0.9211
+skip R1_all_types_t20
+skip R2_threshold_10
+skip R3_threshold_50
+R4 dropping top-5: ['lerobot/smolvla_base', 'unsloth/Qwen2.5-7B-Instruct', 'distilbert/distilbert-base-uncased', 'Qwen/Qwen2.5-7B-Instruct', 'Qwen/Qwen3-4B-Instruct-2507']
+skip R4_drop_top5
+skip R5_drop_first3mo
+M3 R3_threshold_50: n=11,379 bases=447
+M3 R3_threshold_50: design (11379, 501), fitting...
+M3 R3_threshold_50: coef=0.0472 se=0.0440 p=0.283 -> appended
+M3 R4_drop_top5: n=21,782 bases=927
+M3 R4_drop_top5: design (21782, 981), fitting...
+M3 R4_drop_top5: coef=-0.0564 se=0.0415 p=0.174 -> appended
+M3 R5_drop_first3mo: n=19,152 bases=902
+M3 R5_drop_first3mo: design (19152, 953), fitting...
+M3 R5_drop_first3mo: coef=0.0609 se=0.0781 p=0.436 -> appended
+M3 R1_all_types_t20: n=32,334 bases=1,702
+M3 R1_all_types_t20: design (32334, 1756), fitting...
+  L-BFGS design: 21,917 x 986
+  L-BFGS: success=False nit=500 nll=-326294.3
+VALIDATE main M3: coef=-0.0058 se=0.0403 (IRLS gave -0.0069 / 0.0412)
+  L-BFGS design: 32,334 x 1,756
+  L-BFGS: success=False nit=500 nll=-790714.5
+M3 R1_all_types_t20: coef=-0.0548 se=0.0360 p=0.128 -> appended
+  L-BFGS design: 33,030 x 1,586
+  L-BFGS: success=False nit=500 nll=-319976.0
+M3 R2_threshold_10: coef=-0.0288 se=0.0396 p=0.468 -> appended
+FU0: loaded 842,310 rows (full snapshot)
+FU0: unparseable createdAt = 0
+FU0: wrote models_full.parquet (842,310 rows), range 2022-03-02 23:29:04+00:00 .. 2026-10-06 21:36:37+00:00
+FU1: models=842,310, relations=410,315
+FU1: relations w/o deriv month = 0
+FU1: finetune relations pre-2025-07 = 4,223 (2.38% of 177,637)
+FU1: pre-break finetune via tags = 4,223, via card = 0
+FU1: avg new finetune derivatives/month pre-break = 108.3 (months=39), post-break = 10838.4 (months=16)
+FU1: pre-break months with >100 new finetunes = 11
+FU1: wrote fu1_coverage_by_month.csv + figures/fu1_coverage_by_month.png
+FU2: finetune relations = 177,637
+FU2: finetune relations w/o author/dt = 0
+FU2: bulk-flagged derivatives = 11,799 (6.64% of finetune relations)
+FU2: flagged (author, base) pairs = 49
+FU [FU2_nobulk]: excluded 11,799 relation rows (bulk)
+FU [FU2_nobulk]: types=['finetune'], thr=20: 930 bases, 124,266 relation rows
+FU [FU2_nobulk]: panel rows=21,870, bases=930
+  FU2_nobulk: M1=0.7361 M2=0.7644
+  FU2_nobulk: M3=-0.0116 se=0.0380
+FU2: appended 3 rows to followup_regression_table.csv
+FU [FU3_allbases]: types=['finetune'], thr=1: 18,371 bases, 174,649 relation rows
+FU [FU3_allbases]: panel rows=211,799, bases=18,371
+  FU3_allbases: M1=0.9496 M2=0.9645
+  VALIDATE: sparse L-BFGS design 21,917 x 986, nnz=80,060
+  sparse L-BFGS: success=False nit=300
+  VALIDATE: M3(sparse)=-0.0051 se=0.0403
+FU [FU3_allbases]: types=['finetune'], thr=1: 18,371 bases, 174,649 relation rows
+FU [FU3_allbases]: panel rows=211,799, bases=18,371
+  FU3_allbases: M1=0.9496 M2=0.9645
+FU3: M1/M2 written
+  FU3_allbases: sparse L-BFGS design 211,799 x 18,426, nnz=759,679
+  sparse L-BFGS: success=False nit=300
+  FU3_allbases: M3(sparse)=-0.0211 se=0.0378
+FU3: M3 written
+FU4: post-break estimation sample: months=15 (2025-07..2026-09), bases=932, obs=11,611
+FU4: within-base SD of log_cum_prev: mean=1.2544, median=1.2270, share of bases with SD==0: 0.32%
+FU4: overall SD of log_cum_prev (post-break sample) = 1.6126
+  FU4_postbreak: M3=-0.0256 se=0.0429
+FU4: appended 1 rows to followup_regression_table.csv
+FU5: FD sample: obs=20,985 (dropped 932 first-month rows), bases=923
+FU5: share of d_new == 0: 51.98%, share of d_logcum == 0: 57.99%
+FU5: FD-OLS: d_new on d_logcum + month FE: coef=-9.1824 se=0.7556 p=5.52e-34
+FU5: appended 1 row to followup_regression_table.csv
+FILL: panel_main rows=21,917, bases=932
+VERSIONS: Python: 3.12.3 (./.venv/bin/python); pandas: 3.0.6; numpy: 2.5.3; scipy: 1.18.1; statsmodels: 0.15.0; matplotlib: 3.11.2; pyarrow: 25.0.1
+Table 4:        variable      mean         sd  min         max     n
+      new_deriv  6.206506  28.359654  0.0 1332.000000 21917
+       cum_prev 38.637952 165.558188  0.0 7594.000000 21917
+   log_cum_prev  1.860036   1.807714  0.0    8.935245 21917
+base_age_months 17.361409  14.383673  0.0   54.000000 21917
+Months per base: mean=23.516 min=1 max=55 (n_bases=932)
+Table 5:
+        var1            var2  pearson_r       p_value     n
+   new_deriv    log_cum_prev   0.327959  0.000000e+00 21917
+   new_deriv base_age_months   0.015451  2.216762e-02 21917
+log_cum_prev base_age_months   0.248585 6.175328e-306 21917
+FILL M1 NB: coef=0.5499 se=0.0193 llf=-43042.31 alpha=4.5995 wald_eq1 chi2=542.01 p=6.88e-120 converged=True
+FILL M2 PPML+monthFE: coef=0.7655 se=0.0602 llf=-137066.79 wald_eq1 chi2=15.19 p=9.74e-05 dropped month dummies=['2022-06', '2022-08']
+FILL M3 PPML+base+monthFE: coef=-0.0069 se=0.0412 llf=-81653.74 dropped=['2022-06', '2022-08']
+Table 9 written: table9_main_models.csv + table9_full_output.txt
+Table 9+age:
+ model                family        variable      coef  se_clustered  ci95_low  ci95_high      p_value  n_obs  n_bases  log_likelihood
+M1+age      NegativeBinomial    log_cum_prev  0.758724           NaN       NaN        NaN          NaN  21917      932             NaN
+M1+age      NegativeBinomial base_age_months -0.016273           NaN       NaN        NaN          NaN  21917      932             NaN
+M2+age Poisson(PPML)+monthFE    log_cum_prev  0.774238      0.055017  0.666404   0.882071 5.591505e-45  21917      932  -134104.952706
+M2+age Poisson(PPML)+monthFE base_age_months -0.014413      0.003261 -0.020806  -0.008021 9.897626e-06  21917      932  -134104.952706
+FILL concentration: finetune relations with month=174,649 (dropped 2,988 created in dropped Oct-2026)
+FILL concentration: all bases=18,371, total finetunes=174,649
+FILL concentration: main bases in totals=932, total finetunes=136,028; panel sum new_deriv=136,028
+Concentration:
+   sample  n_bases  total_finetunes  top10_share  top1pct_n_bases  top1pct_share  gini_total_finetunes
+ main_932      932           136028     0.211442               10       0.211442              0.666133
+all_18371    18371           174649     0.164685              184       0.568059              0.847482
+FILL Fig1: months=55, coverage months=55
+Figures written: fig1, fig2, fig3, figE1, figE2 (+ data CSVs)
+Table E1:
+                           base_id   publisher                             publisher_source creation_month      creation_month_source  total_finetunes
+              lerobot/smolvla_base     lerobot                     author field in snapshot        2025-06 base model's own createdAt             8146
+       unsloth/Qwen2.5-7B-Instruct     unsloth                     author field in snapshot        2024-09 base model's own createdAt             4082
+distilbert/distilbert-base-uncased  distilbert                     author field in snapshot        2022-03 base model's own createdAt             3528
+          Qwen/Qwen2.5-7B-Instruct        Qwen                     author field in snapshot        2024-09 base model's own createdAt             2438
+       Qwen/Qwen3-4B-Instruct-2507        Qwen                     author field in snapshot        2025-08 base model's own createdAt             2179
+                     Qwen/Qwen3-8B        Qwen                     author field in snapshot        2025-04 base model's own createdAt             2147
+  meta-llama/Llama-3.1-8B-Instruct  meta-llama org prefix of base_id (base not in snapshot)                      base not in snapshot             1850
+  meta-llama/Llama-3.2-3B-Instruct  meta-llama org prefix of base_id (base not in snapshot)                      base not in snapshot             1684
+     google-bert/bert-base-uncased google-bert                     author field in snapshot        2022-03 base model's own createdAt             1475
+unsloth/Meta-Llama-3.1-8B-Instruct     unsloth                     author field in snapshot        2024-07 base model's own createdAt             1233
+                   Qwen/Qwen3-0.6B        Qwen                     author field in snapshot        2025-04 base model's own createdAt             1205
+        Qwen/Qwen2.5-1.5B-Instruct        Qwen                     author field in snapshot        2024-09 base model's own createdAt             1200
+            google/gemma-3-270m-it      google org prefix of base_id (base not in snapshot)                      base not in snapshot             1174
+                     Qwen/Qwen3-4B        Qwen                     author field in snapshot        2025-04 base model's own createdAt             1172
+              openai/whisper-small      openai                     author field in snapshot        2022-09 base model's own createdAt             1138
+                   Qwen/Qwen3-1.7B        Qwen                     author field in snapshot        2025-04 base model's own createdAt             1132
+                   Qwen/Qwen3.5-9B        Qwen                     author field in snapshot        2026-02 base model's own createdAt             1125
+       FacebookAI/xlm-roberta-base  FacebookAI                     author field in snapshot        2022-03 base model's own createdAt             1060
+          Qwen/Qwen2.5-3B-Instruct        Qwen                     author field in snapshot        2024-09 base model's own createdAt             1032
+             unsloth/gemma-3-4b-it     unsloth                     author field in snapshot        2025-03 base model's own createdAt             1011
+FILL batch done (Tables 4/5/9, concentration, figures, E1).
+EXT: main panel rows=21,917, bases=932
+EXT growth: rows with cum_prev>=1 = 14,621 of 21,917; bases=920
+EXT: main panel rows=21,917, bases=932
+EXT growth: rows with cum_prev>=1 = 14,621 of 21,917; bases=920
+EXT growth G1_noFE: coef=-0.2650 se=0.0249 p=1.67e-26
+EXT growth G2_monthFE: coef=-0.5629 se=0.0577 p=1.89e-22
+EXT growth G3_base+monthFE: coef=-1.9275 se=0.2230 p=5.49e-18
+EXT LPM: share any_new=1 = 0.4311; rows=21,917
+EXT LPM: coef=0.0083 se=0.0060 p=0.167
+FU [ext_adapter]: types=['adapter'], thr=20: 479 bases, 86,288 relation rows
+FU [ext_adapter]: panel rows=8,927, bases=479
+  EXT_adapter: M1=0.6473 M2=0.6873
+  EXT_adapter: M3=-0.0947 se=0.0832
+EXT adapter: bases=479, rows=8,927
+FU [ext_quantized]: types=['quantized'], thr=20: 512 bases, 33,910 relation rows
+FU [ext_quantized]: panel rows=6,676, bases=512
+  EXT_quantized: M1=0.1271 M2=-0.1962
+  EXT_quantized: M3=-0.2397 se=0.0305
+EXT quantized: bases=512, rows=6,676
+EXT meta: snapshot models with meta rows=842,310
+EXT textgen: main bases in snapshot=709 of 932 (not-in-data excluded=223)
+EXT textgen: bases with pipeline_tag=='text-generation' = 273
+EXT textgen: panel rows=5,612, bases=273
+  EXT_textgen: M1=0.7197 M2=0.8165
+  EXT_textgen: M3=-0.0712 se=0.0724
+EXT downloads: Q3 threshold among in-data main bases = 887,612; bases >= Q3 = 178
+EXT downloads: panel rows=5,598, bases=178
+  EXT_topq_downloads: M1=0.7382 M2=0.7397
+  EXT_topq_downloads: M3=0.0834 se=0.0487
+EXT batch part 1 done (growth, LPM, adapter/quantized, textgen, downloads).
+EXT powerlaw: all bases n=18,371; main n=932
+EXT powerlaw: package version=2.0.0
+EXT powerlaw FAILED: NameError: name 'compute_distance_metrics' is not defined
+EXT hub: huggingface_hub version=2.1.1
+EXT hub: sampled 30 bases (seed 20261007)
+EXT hub: HuggingFaceTB/SmolLM3-3B: snapshot=149, live=nan
+EXT hub: LiquidAI/LFM2-8B-A1B: snapshot=28, live=nan
+EXT hub: Qwen/Qwen2.5-7B-Instruct-1M: snapshot=23, live=nan
+EXT hub: Qwen/Qwen2.5-Coder-1.5B: snapshot=44, live=nan
+EXT hub: Qwen/Qwen2.5-Math-7B: snapshot=648, live=nan
+EXT hub: Qwen/Qwen3-14B: snapshot=292, live=nan
+EXT hub: Qwen/Qwen3-ASR-0.6B: snapshot=67, live=nan
+EXT hub: Qwen/Qwen3.5-2B: snapshot=472, live=nan
+EXT hub: Snowflake/snowflake-arctic-embed-m-v2.0: snapshot=25, live=nan
+EXT hub: answerdotai/ModernBERT-base: snapshot=901, live=nan
+EXT hub: facebook/mbart-large-50-one-to-many-mmt: snapshot=40, live=nan
+EXT hub: facebook/mms-300m: snapshot=75, live=nan
+EXT hub: facebook/wav2vec2-large-xlsr-53: snapshot=150, live=nan
+EXT hub: facebook/wav2vec2-xls-r-1b: snapshot=44, live=nan
+EXT hub: google-bert/bert-base-multilingual-uncased: snapshot=97, live=nan
+EXT hub: google/gemma-3n-E2B-it: snapshot=27, live=nan
+EXT hub: google/gemma-3n-E4B-it: snapshot=27, live=nan
+EXT hub: google/gemma-4-31B-it: snapshot=309, live=nan
+EXT hub: google/siglip-so400m-patch14-384: snapshot=29, live=nan
+EXT hub: klue/roberta-base: snapshot=178, live=nan
+EXT hub: microsoft/DialoGPT-medium: snapshot=26, live=nan
+EXT hub: mistralai/Mistral-Small-3.2-24B-Instruct-2506: snapshot=44, live=nan
+EXT hub: moonshotai/Kimi-K2.6: snapshot=23, live=nan
+EXT hub: nvidia/Cosmos-Predict2.5-2B: snapshot=22, live=nan
+EXT hub: unsloth/Qwen2.5-14B-Instruct: snapshot=145, live=nan
+EXT hub: unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit: snapshot=36, live=nan
+EXT hub: unsloth/Qwen3-1.7B-unsloth-bnb-4bit: snapshot=293, live=nan
+EXT hub: unsloth/gemma-2b-it-bnb-4bit: snapshot=22, live=nan
+EXT hub: unsloth/gemma-3-4b-it-unsloth-bnb-4bit: snapshot=489, live=nan
+EXT hub: zai-org/GLM-4.5-Air: snapshot=37, live=nan
+EXT batch part 2 done (powerlaw, live Hub check).
+EXT powerlaw: all bases n=18,371; main n=932
+EXT powerlaw: package version=2.0.0
+EXT powerlaw all_18371: xmin=1.0 alpha=1.9213 R_lognormal=-1.122 (p=0.262), R_exp=20.676 (p=5.65e-95)
+EXT powerlaw main_932: xmin=22.0 alpha=1.8517 R_lognormal=-2.439 (p=0.0147), R_exp=6.157 (p=7.41e-10)
+EXT hub: huggingface_hub version=2.1.1
+EXT hub: sampled 30 bases (seed 20261007)
+EXT hub: HuggingFaceTB/SmolLM3-3B: snapshot=149, live=168
+EXT hub: LiquidAI/LFM2-8B-A1B: snapshot=28, live=25
+EXT hub: Qwen/Qwen2.5-7B-Instruct-1M: snapshot=23, live=51
+EXT hub: Qwen/Qwen2.5-Coder-1.5B: snapshot=44, live=68
+EXT hub: Qwen/Qwen2.5-Math-7B: snapshot=648, live=1032
+EXT hub: Qwen/Qwen3-14B: snapshot=292, live=367
+EXT hub: Qwen/Qwen3-ASR-0.6B: snapshot=67, live=79
+EXT hub: Qwen/Qwen3.5-2B: snapshot=472, live=596
+EXT hub: Snowflake/snowflake-arctic-embed-m-v2.0: snapshot=25, live=36
+EXT hub: answerdotai/ModernBERT-base: snapshot=901, live=1566
+EXT hub: facebook/mbart-large-50-one-to-many-mmt: snapshot=40, live=6
+EXT hub: facebook/mms-300m: snapshot=75, live=67
+EXT hub: facebook/wav2vec2-large-xlsr-53: snapshot=150, live=407
+EXT hub: facebook/wav2vec2-xls-r-1b: snapshot=44, live=139
+EXT hub: google-bert/bert-base-multilingual-uncased: snapshot=97, live=1836
+EXT hub: google/gemma-3n-E2B-it: snapshot=27, live=38
+EXT hub: google/gemma-3n-E4B-it: snapshot=27, live=59
+EXT hub: google/gemma-4-31B-it: snapshot=309, live=321
+EXT hub: google/siglip-so400m-patch14-384: snapshot=29, live=45
+EXT hub: klue/roberta-base: snapshot=178, live=498
+EXT hub: microsoft/DialoGPT-medium: snapshot=26, live=93
+EXT hub: mistralai/Mistral-Small-3.2-24B-Instruct-2506: snapshot=44, live=66
+EXT hub: moonshotai/Kimi-K2.6: snapshot=23, live=19
+EXT hub: nvidia/Cosmos-Predict2.5-2B: snapshot=22, live=24
+EXT hub: unsloth/Qwen2.5-14B-Instruct: snapshot=145, live=238
+EXT hub: unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit: snapshot=36, live=41
+EXT hub: unsloth/Qwen3-1.7B-unsloth-bnb-4bit: snapshot=293, live=335
+EXT hub: unsloth/gemma-2b-it-bnb-4bit: snapshot=22, live=118
+EXT hub: unsloth/gemma-3-4b-it-unsloth-bnb-4bit: snapshot=489, live=1122
+EXT hub: zai-org/GLM-4.5-Air: snapshot=37, live=39
+EXT hub: completed 30/30; mean diff=157.90, median ratio=1.470
+EXT batch part 2 done (powerlaw, live Hub check).
+FILL (2026-10-22): thesis fill-in batch complete. Tables 4/5/9, concentration, Figs 1/2/3/E1/E2, Table E1, extensions (growth/LPM/adapter/quantized/textgen/downloads/powerlaw/hub30). PAFit: joint_estimate killed by runtime restart after 35 min, no estimate produced; documented in THESIS_FILL_NOTES.md.
+CAP: panel rows=21,917, bases=932
+CAP task1 drop-Aug-outcome: rows=21,298 (dropped 619), bases=932
+  CAP_dropAug2025: M1=0.6074 M2=0.7810
+CAP hub: 30 sampled bases (same sample as live check)
+CAP hub: snapshot rows for sample/months = 994
+CAP hub: HuggingFaceTB/SmolLM3-3B: snap Aug=3 live Aug=5 | snap Sep=12 live Sep=12
+CAP hub: LiquidAI/LFM2-8B-A1B: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: Qwen/Qwen2.5-7B-Instruct-1M: snap Aug=10 live Aug=9 | snap Sep=1 live Sep=1
+CAP hub: Qwen/Qwen2.5-Coder-1.5B: snap Aug=1 live Aug=2 | snap Sep=2 live Sep=2
+CAP hub: Qwen/Qwen2.5-Math-7B: snap Aug=146 live Aug=146 | snap Sep=351 live Sep=351
+CAP hub: Qwen/Qwen3-14B: snap Aug=10 live Aug=12 | snap Sep=17 live Sep=22
+CAP hub: Qwen/Qwen3-ASR-0.6B: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: Qwen/Qwen3.5-2B: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: Snowflake/snowflake-arctic-embed-m-v2.0: snap Aug=16 live Aug=16 | snap Sep=1 live Sep=1
+CAP hub: answerdotai/ModernBERT-base: snap Aug=61 live Aug=58 | snap Sep=48 live Sep=48
+CAP hub: facebook/mbart-large-50-one-to-many-mmt: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: facebook/mms-300m: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: facebook/wav2vec2-large-xlsr-53: snap Aug=6 live Aug=8 | snap Sep=10 live Sep=10
+CAP hub: facebook/wav2vec2-xls-r-1b: snap Aug=7 live Aug=7 | snap Sep=1 live Sep=1
+CAP hub: google-bert/bert-base-multilingual-uncased: snap Aug=54 live Aug=55 | snap Sep=2 live Sep=3
+CAP hub: google/gemma-3n-E2B-it: snap Aug=7 live Aug=9 | snap Sep=0 live Sep=0
+CAP hub: google/gemma-3n-E4B-it: snap Aug=3 live Aug=5 | snap Sep=1 live Sep=1
+CAP hub: google/gemma-4-31B-it: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: google/siglip-so400m-patch14-384: snap Aug=0 live Aug=0 | snap Sep=2 live Sep=1
+CAP hub: klue/roberta-base: snap Aug=25 live Aug=26 | snap Sep=10 live Sep=10
+CAP hub: microsoft/DialoGPT-medium: snap Aug=8 live Aug=8 | snap Sep=2 live Sep=2
+CAP hub: mistralai/Mistral-Small-3.2-24B-Instruct-2506: snap Aug=2 live Aug=2 | snap Sep=4 live Sep=3
+CAP hub: moonshotai/Kimi-K2.6: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: nvidia/Cosmos-Predict2.5-2B: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: unsloth/Qwen2.5-14B-Instruct: snap Aug=10 live Aug=11 | snap Sep=10 live Sep=10
+CAP hub: unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit: snap Aug=0 live Aug=0 | snap Sep=0 live Sep=0
+CAP hub: unsloth/Qwen3-1.7B-unsloth-bnb-4bit: snap Aug=5 live Aug=5 | snap Sep=20 live Sep=19
+CAP hub: unsloth/gemma-2b-it-bnb-4bit: snap Aug=5 live Aug=5 | snap Sep=1 live Sep=1
+CAP hub: unsloth/gemma-3-4b-it-unsloth-bnb-4bit: snap Aug=56 live Aug=61 | snap Sep=59 live Sep=58
+CAP hub: zai-org/GLM-4.5-Air: snap Aug=4 live Aug=5 | snap Sep=1 live Sep=1
+CAP hub totals: Aug snap=439 live=455 ratio=1.036; Sep snap=555 live=557 ratio=1.004; ratio of ratios (Aug/Sep) = 1.033
+CAP hub done.
+  CAP_dropAug2025: M3=0.0060 se=0.0444
+CAP task1:
+model     coef  se_clustered_by_base       p_value  ci95_low  ci95_high  n_obs  n_bases
+   M1 0.607434              0.020417 1.674556e-194  0.567417   0.647452  21298      932
+   M2 0.780956              0.060365  2.772693e-38  0.662641   0.899271  21298      932
+   M3 0.005978              0.044410  8.929298e-01 -0.081066   0.093021  21298      932
+CAP task2 M3 months>=2025-09: rows=10,449, bases=932, months=13
+  CAP_fromSep2025: M3=-0.0240 se=0.0480
+CAP task2:
+model      coef  se_clustered_by_base  p_value  ci95_low  ci95_high  n_obs  n_bases
+   M3 -0.024031              0.047977  0.61645 -0.118065   0.070003  10449      932
+CAP task3: bases with a 2025-08 panel row = 619; month totals (main panel): Aug=8,118, Sep=6,712, Oct=7,538
+CAP task3: Pearson r (all 619) = 0.6800 (p=3.35e-85); Spearman = 0.5741 (p=1.52e-55); active-only Pearson (568) = 0.6749
+CAP tasks 1-3 done.
+CAP (2026-10-22): drop-Aug-outcome M1=0.607 M2=0.781 M3=0.006 (p=0.89); M3 from 2025-09 = -0.024 (p=0.62); share corr Pearson 0.680 vs placebo Sep-Oct 0.668; Hub sizing Aug ratio 1.036 vs Sep 1.004 (ratio of ratios 1.033). PAFit_oneshot: alpha=1.034, CI [0.982, 1.086], runtime 6886s; RDS not saved (wrapper bug, values from log).
+FE decomp (2026-10-23): OLS log_cum_prev ~ base FE + month FE on main panel: R2=0.8616, adjR2=0.8551, raw SD=1.8077, resid SD=0.6724 (dof-adj 0.6880), n=21917.

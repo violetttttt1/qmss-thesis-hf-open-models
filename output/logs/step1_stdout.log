@@ -1,0 +1,15 @@
+Step 1: loaded 842,310 rows (modelId, tags, createdAt)
+Step 1: base_model tag entries found = 770,514
+Step 1: dropped 381,906 plain duplicates of typed relations
+Step 1: dropped 1,143 self-loops
+Step 1: models needing card fallback = 466,645
+Step 1: card fallback -> models with base_model=25,671, no base_model=438,682, yaml parse failures=2,292
+Step 1: relations rows = 410,315
+Step 1: unique derivatives = 398,399, unique bases = 50,856
+Step 1: rows by relation_type:
+    finetune: 177,637
+    adapter: 102,875
+    quantized: 94,973
+    plain: 22,907
+    merge: 11,923
+Step 1: wrote relations.csv + models_lean.parquet

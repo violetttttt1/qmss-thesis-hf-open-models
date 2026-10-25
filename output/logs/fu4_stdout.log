@@ -1,0 +1,5 @@
+FU4: post-break estimation sample: months=15 (2025-07..2026-09), bases=932, obs=11,611
+FU4: within-base SD of log_cum_prev: mean=1.2544, median=1.2270, share of bases with SD==0: 0.32%
+FU4: overall SD of log_cum_prev (post-break sample) = 1.6126
+  FU4_postbreak: M3=-0.0256 se=0.0429
+FU4: appended 1 rows to followup_regression_table.csv

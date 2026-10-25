@@ -1,0 +1,90 @@
+FU2: finetune relations = 177,637
+FU2: finetune relations w/o author/dt = 0
+FU2: bulk-flagged derivatives = 11,799 (6.64% of finetune relations)
+FU2: flagged (author, base) pairs = 49
+
+--- top 20 bulk pairs ---
+author                          base_id                               
+jegan2                          unsloth/Qwen2.5-7B-Instruct               605
+daanvdweijden                   unsloth/Qwen2.5-7B-Instruct               521
+GMorgulis                       Qwen/Qwen2.5-7B-Instruct                  478
+                                meta-llama/Llama-3.2-3B-Instruct          465
+                                deepseek-ai/deepseek-llm-7b-chat          457
+                                microsoft/Phi-3-mini-4k-instruct          454
+agentic-ptb                     Qwen/Qwen3.5-9B-Base                      423
+luckeciano                      Qwen/Qwen2.5-Math-7B                      398
+longtermrisk                    unsloth/Qwen3-8B                          380
+Jeesup                          meta-llama/Llama-2-7b-chat-hf             355
+qualiaadmin                     lerobot/smolvla_base                      340
+arithmetic-circuit-overloading  meta-llama/Llama-3.3-70B-Instruct         338
+longtermrisk                    unsloth/Qwen2.5-7B-Instruct               311
+daanvdweijden                   unsloth/gemma-3-4b-it                     307
+                                mistralai/Ministral-8B-Instruct-2410      281
+HungryDino                      unsloth/Qwen2.5-7B-Instruct               278
+PerfectPeter                    unsloth/Qwen2.5-7B-Instruct               263
+jialicheng                      microsoft/swin-base-patch4-window7-224    242
+timf34                          unsloth/Meta-Llama-3.1-8B-Instruct        230
+jialicheng                      microsoft/resnet-50                       225
+
+--- bases affected (top 20) ---
+base_id
+unsloth/Qwen2.5-7B-Instruct               2172
+unsloth/Meta-Llama-3.1-8B-Instruct         691
+lerobot/smolvla_base                       627
+unsloth/Qwen3-8B                           512
+Qwen/Qwen2.5-7B-Instruct                   478
+meta-llama/Llama-3.2-3B-Instruct           465
+unsloth/gemma-3-4b-it                      461
+deepseek-ai/deepseek-llm-7b-chat           457
+microsoft/Phi-3-mini-4k-instruct           454
+Qwen/Qwen3.5-9B-Base                       423
+Qwen/Qwen2.5-Math-7B                       398
+meta-llama/Llama-2-7b-chat-hf              355
+meta-llama/Llama-3.3-70B-Instruct          338
+unsloth/Olmo-3-7B-Instruct                 333
+mistralai/Ministral-8B-Instruct-2410       281
+microsoft/swin-base-patch4-window7-224     242
+microsoft/resnet-50                        225
+kevin954/Affine-5dfqbbh8ev-sft             223
+Qwen/Qwen3-32B                             214
+FacebookAI/xlm-roberta-large               211
+./scripts/fu_common.py:35: UserWarning: Converting to PeriodArray/Index representation will drop timezone information.
+  models.drop_duplicates("modelId").set_index("modelId")["created_dt"].dt.to_period("M")
+FU [FU2_nobulk]: excluded 11,799 relation rows (bulk)
+FU [FU2_nobulk]: types=['finetune'], thr=20: 930 bases, 124,266 relation rows
+FU [FU2_nobulk]: panel rows=21,870, bases=930
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: divide by zero encountered in log
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3709: RuntimeWarning: invalid value encountered in multiply
+  llf = coeff + size * np.log(prob) + endog * np.log(1 - prob)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3802: RuntimeWarning: overflow encountered in scalar power
+  da1 = -(alpha**-2)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3706: RuntimeWarning: divide by zero encountered in scalar divide
+  size = 1 / alpha * mu**Q
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3707: RuntimeWarning: invalid value encountered in divide
+  prob = size / (size + mu)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3708: RuntimeWarning: invalid value encountered in subtract
+  coeff = gamma_ln(size + endog) - gamma_ln(endog + 1) - gamma_ln(size)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3785: RuntimeWarning: divide by zero encountered in scalar divide
+  a1 = 1 / alpha * mu**Q
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3786: RuntimeWarning: invalid value encountered in divide
+  prob = a1 / (a1 + mu)  # a1 aka "size" in _ll_nbin
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3800: RuntimeWarning: invalid value encountered in subtract
+  dgpart = digamma(y + a1) - digamma(a1)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3801: RuntimeWarning: invalid value encountered in multiply
+  dparams = exog * a1 * (y - mu) / (mu + a1)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3801: RuntimeWarning: invalid value encountered in divide
+  dparams = exog * a1 * (y - mu) / (mu + a1)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3802: RuntimeWarning: divide by zero encountered in scalar power
+  da1 = -(alpha**-2)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3997: RuntimeWarning: overflow encountered in exp
+  return np.exp(linpred)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:3804: RuntimeWarning: invalid value encountered in divide
+  dgpart + np.log(a1) - np.log(a1 + mu) - (y - mu) / (a1 + mu)
+./.venv/lib/python3.12/site-packages/statsmodels/discrete/discrete_model.py:268: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+  FU2_nobulk: M1=0.7361 M2=0.7644
+./scripts/fu_common.py:138: RuntimeWarning: invalid value encountered in sqrt
+  b, se = float(m3.params["log_cum_prev"]), float(np.sqrt(np.diag(cc))[i])
+  FU2_nobulk: M3=-0.0116 se=0.0380
+FU2: appended 3 rows to followup_regression_table.csv

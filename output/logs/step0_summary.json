@@ -1,0 +1,39 @@
+{
+  "n_rows": 842310,
+  "columns": [
+    "modelId",
+    "author",
+    "last_modified",
+    "downloads",
+    "likes",
+    "library_name",
+    "tags",
+    "pipeline_tag",
+    "createdAt"
+  ],
+  "dtypes": {
+    "modelId": "str",
+    "author": "str",
+    "last_modified": "str",
+    "downloads": "int64",
+    "likes": "int64",
+    "library_name": "str",
+    "tags": "object",
+    "pipeline_tag": "str",
+    "createdAt": "str"
+  },
+  "missing_share": {
+    "pipeline_tag": 0.4698507675321437,
+    "library_name": 0.3497121012453847,
+    "modelId": 0.0,
+    "author": 0.0,
+    "last_modified": 0.0,
+    "likes": 0.0,
+    "downloads": 0.0,
+    "tags": 0.0,
+    "createdAt": 0.0
+  },
+  "skipped_column": "card",
+  "sample_ids": [],
+  "seed": 20261007
+}
