@@ -1,0 +1,11 @@
+# raw data (distributed via the GitHub Release, see data/README.md)
+data/raw/
+*.parquet
+# python
+.venv/
+__pycache__/
+*.npy
+# misc
+.DS_Store
+*.zip
+.env
