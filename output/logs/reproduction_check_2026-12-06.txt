@@ -1,0 +1,104 @@
+Reproduction check, 2026-12-06
+==============================
+
+Raw data: the five shards of GitHub release raw-data-2026-10-07.
+All SHA-256 checksums match data/README.md:
+5e897948df1fc97d09cdbec53fe69f90f50b141c280fc3638f47423364189b60  train-00000-of-00005.parquet
+9ec1e5a43d0a386f208dc19cf3a8ec36e85a1cf1a64f45af508b983f778230ed  train-00001-of-00005.parquet
+127bc45a0869604bb538fae730b372d33e37a030ac64b6b027fa5d084ae9eef7  train-00002-of-00005.parquet
+73a45eeb05a584a142bd59a758139142a24243fdaa9f9e724ff0169e54937fc1  train-00003-of-00005.parquet
+e5f7cf7a69f8c496561cd0a0b003415bfb055b84bf9775209ceaf5b31bc0c765  train-00004-of-00005.parquet
+
+Environment: Python 3.13.18 with the pinned versions in requirements.txt
+pandas 3.0.6 numpy 2.5.3 scipy 1.18.1 statsmodels 0.15.0 pyarrow 25.0.1 matplotlib 3.11.2
+(The original run used Python 3.12.3. R and PAFit were not rerun.)
+
+Scripts run, in order: step0 to step4, fu0_models_full, aug2025_checks, step5, step6b_m3_main, step6_models, fe_variance_decomp, step7_robustness (M1/M2 only; it runs out of memory on M3 with 8 GB), step7b_m3 (R3, R4, R5), step7c_pois_lbfgs (R1, R2), step7d_m1_fallback, fu1 to fu5, thesis_fill, thesis_ext, thesis_ext2, caps_check, thesis_figures.
+
+Comparison of every regenerated table with the committed version
+(match = largest relative difference below 0.1 percent):
+
+aug2025_daily_counts.csv                             match
+aug2025_file_rowgroup.csv                            match
+cap_checks/cap_placebo_sep_oct.csv                   NOT REGENERATED
+cap_checks/cap_share_correlations.csv                NOT REGENERATED
+cap_checks/cap_shares_by_base.csv                    NOT REGENERATED
+cap_checks/drop_aug2025_models.csv                   NOT REGENERATED
+cap_checks/hub_cap_sizing_30.csv                     NOT REGENERATED
+cap_checks/hub_cap_sizing_summary.csv                NOT REGENERATED
+cap_checks/m3_from_sep2025.csv                       NOT REGENERATED
+concentration.csv                                    match
+coverage_report.csv                                  match
+descriptives_summary.csv                             match
+extensions/ext_adapter_quantized.csv                 maxreldiff=0.217 (ci95_low); unmatched rows=0
+extensions/ext_growth_lpm.csv                        match
+extensions/ext_live_hub_check30.csv                  match
+extensions/ext_pafit_oneshot_summary.csv             NOT REGENERATED
+extensions/ext_powerlaw.csv                          match
+extensions/ext_text_generation.csv                   maxreldiff=0.00146 (se_clustered_by_base); unmatched rows=0
+extensions/ext_top_quartile_downloads.csv            maxreldiff=1e+03 (converged); unmatched rows=0
+extensions/growth_panel_subset.csv                   match
+extensions/pafit_edgelist.csv                        NOT REGENERATED
+extensions/pafit_node_map.csv                        NOT REGENERATED
+fe_variance_decomp.csv                               match
+fig1_data.csv                                        match
+fig2_ccdf_data.csv                                   match
+fig3_data.csv                                        maxreldiff=0.00121 (se_clustered); unmatched rows=0
+figE1_data.csv                                       match
+figE2_data.csv                                       match
+followup_regression_table.csv                        maxreldiff=1.59 (coef); unmatched rows=1
+fu1_coverage_by_month.csv                            match
+fu2_bulk_bases.csv                                   match
+fu2_bulk_pairs.csv                                   match
+models_per_month.csv                                 maxreldiff=0 (); unmatched rows=1
+monthly_totals_pow2_check.csv                        match
+months_per_base.csv                                  match
+new_deriv_distribution.csv                           match
+panel_main.csv                                       match
+panel_t10.csv                                        match
+panel_t50.csv                                        match
+regression_table.csv                                 maxreldiff=0.0016 (se_clustered_by_base); unmatched rows=0
+relations.csv                                        match
+robustness_table.csv                                 maxreldiff=0.184 (ci95_high); unmatched rows=2
+table4_descriptives.csv                              match
+table5_correlations.csv                              match
+table9_main_models.csv                               maxreldiff=0.00243 (wald_chi2_coef_eq_1); unmatched rows=0
+table9_with_age.csv                                  maxreldiff=0.00268 (se_clustered); unmatched rows=0
+tableE1_top20_bases.csv                              match
+top30_finetune_bases.csv                             match
+total_finetunes_per_base_all.csv                     match
+total_finetunes_per_base_main.csv                    match
+total_new_derivatives_per_month.csv                  match
+
+Notes on the differences
+------------------------
+1. Exact matches: relations.csv, panel_main/t10/t50.csv, all descriptive
+   tables, concentration, power law, August 2025 tables, fixed-effects
+   variance decomposition, Table E1, all M1 and M2 coefficients, and the M3
+   coefficients of the main model and of the checks fitted with the
+   dummy-variable GLM (cutoff 50, drop top 5, drop first 3 months, no bulk,
+   post-break, drop August 2025, from September 2025, text generation, top
+   download quartile, adapters, quantized copies).
+2. Clustered SEs differ in the 3rd or 4th significant digit in a few M2
+   rows (largest difference 0.3 percent). No p-value or conclusion changes.
+3. Three M3 estimates were fitted with an L-BFGS optimizer that stopped
+   before convergence on the largest panels. They were refitted with an
+   exact two-way fixed-effects Poisson solver (fu_common.ppml_two_way_fe,
+   which reproduces the main M3 exactly: -0.0069, SE 0.0412):
+     all 18,371 bases (FU3):   -0.0211 (p = .58)  ->  -0.0454 (SE 0.0406, p = .26)
+     all derivative types (R1): -0.0548 (p = .13) ->  -0.0526 (SE 0.0372, p = .16)
+     cutoff 10 (R2):           -0.0288 (p = .47)  ->  -0.0293 (SE 0.0406, p = .47)
+   The corrected rows replace the old ones in robustness_table.csv and
+   followup_regression_table.csv. None of the three is significant, so the
+   conclusion for H2 is unchanged.
+4. The quantized-copy M1 (Negative Binomial) does not converge reliably:
+   0.127 (p = .020) in the original run and 0.130 (p = .016) in the rerun.
+   For the top download quartile the rerun falls back to PPML for M1, which
+   gives the same estimate (0.738).
+5. R6 (lagged outcome) is not identified and is not used in the thesis;
+   step7a_light.py stops on it with a singular-matrix error.
+6. models_per_month.csv: the rerun also lists October 2026 (one week),
+   which the thesis drops.
+7. Not rerun: the live Hugging Face API checks (caps_hub.py and the live
+   part of thesis_ext2.py, which depend on the day they are run) and PAFit
+   (R, about 2 hours).

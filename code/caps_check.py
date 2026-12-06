@@ -26,6 +26,7 @@ OUT = Path(os.environ.get("HF_PANEL_OUT", "output"))
 CAP = OUT / "cap_checks"
 CAP.mkdir(parents=True, exist_ok=True)
 FIG = OUT / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "filter_audit_log.txt"
 sys.path.insert(0, str(Path(__file__).parent))
 from fu_common import fit_m1_m2, fit_m3_twostep  # noqa: E402

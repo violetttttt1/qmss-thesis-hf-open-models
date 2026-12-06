@@ -57,7 +57,7 @@ def fit_all(panel: pd.DataFrame, extra_cols=(), variant: str = "") -> list:
             "IRR": float(np.exp(b)), "IRR_ci95_low": float(np.exp(lo)),
             "IRR_ci95_high": float(np.exp(hi)),
             "converged": converged, "n_obs": n, "n_bases": n_bases,
-            "extra_controls": ",".join(extra_cols),
+            "extra_controls": ",".join(extra_cols), "note": "",
         })
 
     base = panel[["log_cum_prev"] + list(extra_cols)].astype(np.float32)

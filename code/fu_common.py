@@ -140,61 +140,69 @@ def fit_m3_twostep(panel, variant, extra_cols=()):
     return [_row(variant, "M3", b, se, "Poisson(PPML)", n, nb, True, ",".join(extra_cols))]
 
 
-def fit_m3_sparse(panel, variant):
-    """M3 via sparse L-BFGS + partitioned sandwich (only SE for log_cum_prev).
+def ppml_two_way_fe(panel, tol=1e-11, max_iter=5000):
+    """Exact Poisson PML with base and month fixed effects for one regressor.
 
-    Never materializes dense FE dummies. Same Poisson-FE MLE; clustered SEs by base
-    via one sparse CG solve of (X'WX)v = e_1 and the meat quadratic form.
+    The fixed effects are concentrated out: for a given beta, the base and month
+    effects are found by alternating closed-form updates, and beta solves the
+    concentrated score equation sum (y - mu) x = 0 (Brent's method). This gives
+    the same estimate as the full dummy-variable GLM (checked on the main panel:
+    -0.0069), without building or inverting large dummy matrices. The earlier
+    L-BFGS versions (fit_m3_sparse, step7c) stopped before convergence on the
+    largest panels and are replaced by this function.
+
+    Clustered SE by base: Var(b) = G/(G-1) * (N-1)/(N-K) * sum_g (sum x~ (y-mu))^2 / H^2,
+    with x~ the mu-weighted residual of x on both sets of fixed effects and
+    H = sum mu x~^2, the same small-sample factors as statsmodels' cov_cluster.
+    Returns (beta, se, n_rows, n_bases).
     """
-    import scipy.sparse as sp
-    from scipy.optimize import minimize
-    from scipy.sparse.linalg import cg
-    y = panel["new_deriv"].to_numpy(dtype=np.float64)
-    groups = panel["base_id"].astype("category").cat.codes.to_numpy()
-    G = int(groups.max()) + 1
-    n = len(panel)
-    logcum = panel["log_cum_prev"].to_numpy(dtype=np.float64)
-    Xb = pd.get_dummies(panel["base_id"], prefix="b", drop_first=True,
-                        sparse=True).sparse.to_coo()
-    Xm = month_dummies(panel)
-    Xm_sp = sp.coo_matrix(Xm.to_numpy(dtype=np.float32))
-    X = sp.hstack([sp.csc_matrix(np.ones((n, 1))),
-                   sp.csc_matrix(logcum.reshape(-1, 1)),
-                   Xb.tocsc(), Xm_sp.tocsc()], format="csr")
-    p = X.shape[1]
-    log(f"  {variant}: sparse L-BFGS design {n:,} x {p:,}, nnz={X.nnz:,}")
-    Xt = X.T.tocsr()
+    from scipy.optimize import brentq
+    n_all = len(panel)
+    p = panel[panel.groupby("base_id")["new_deriv"].transform("sum") > 0]
+    p = p[p.groupby("month")["new_deriv"].transform("sum") > 0]
+    y = p["new_deriv"].to_numpy(dtype=np.float64)
+    x = p["log_cum_prev"].to_numpy(dtype=np.float64)
+    bi = p["base_id"].astype("category").cat.codes.to_numpy()
+    mi = p["month"].astype("category").cat.codes.to_numpy()
+    nb, nm = int(bi.max()) + 1, int(mi.max()) + 1
+    yb, ym = np.bincount(bi, y, nb), np.bincount(mi, y, nm)
+    st = {"a": np.zeros(nb), "d": np.zeros(nm)}
 
-    def nll(b):
-        eta = np.clip(X @ b, -30, 30)
-        return float(np.sum(np.exp(eta) - y * eta))
+    def mu_at(beta):
+        a, d = st["a"], st["d"]
+        for _ in range(max_iter):
+            a_new = np.log(yb) - np.log(np.bincount(bi, np.exp(x * beta + d[mi]), nb))
+            d_new = np.log(ym) - np.log(np.bincount(mi, np.exp(x * beta + a_new[bi]), nm))
+            change = max(np.abs(a_new - a).max(), np.abs(d_new - d).max())
+            a, d = a_new, d_new
+            if change < tol:
+                break
+        st["a"], st["d"] = a, d
+        return np.exp(x * beta + a[bi] + d[mi])
 
-    def grad(b):
-        eta = np.clip(X @ b, -30, 30)
-        return np.asarray(Xt @ (np.exp(eta) - y)).ravel()
+    beta = brentq(lambda b_: float(((y - mu_at(b_)) * x).sum()), -2.0, 2.0, xtol=1e-12)
+    mu = mu_at(beta)
+    xt = x.copy()
+    wb, wm = np.bincount(bi, mu, nb), np.bincount(mi, mu, nm)
+    for _ in range(max_iter):
+        old = xt.copy()
+        xt = xt - (np.bincount(bi, mu * xt, nb) / wb)[bi]
+        xt = xt - (np.bincount(mi, mu * xt, nm) / wm)[mi]
+        if np.abs(xt - old).max() < 1e-12:
+            break
+    H = float((mu * xt * xt).sum())
+    sg = np.bincount(bi, xt * (y - mu), nb)
+    G = nb
+    K = 1 + (nb - 1) + (nm - 1) + 1
+    corr = G / (G - 1) * (n_all - 1) / (n_all - K)
+    se = float(np.sqrt(corr * (sg ** 2).sum()) / H)
+    return float(beta), se, n_all, panel["base_id"].nunique()
 
-    b0 = np.zeros(p)
-    res = minimize(nll, b0, jac=grad, method="L-BFGS-B",
-                   options={"maxiter": 300, "ftol": 1e-9, "gtol": 1e-6})
-    b = res.x
-    log(f"  sparse L-BFGS: success={res.success} nit={res.nit}")
-    mu = np.exp(np.clip(X @ b, -30, 30))
-    # A v = e1, A = X' diag(mu) X (sparse SPD)
-    A = (Xt @ sp.diags(mu) @ X).tocsc()
-    e1 = np.zeros(p)
-    e1[1] = 1.0
-    v, info = cg(A, e1, maxiter=2000, rtol=1e-8)
-    if info != 0:
-        log(f"  WARNING: cg info={info}")
-    # V11 = (G/(G-1)) * sum_g ((X_g v)'(y_g - mu_g))^2
-    Xv = np.asarray(X @ v).ravel()
-    resid = y - mu
-    tsum = 0.0
-    for g in range(G):
-        idx = groups == g
-        tsum += float(np.dot(Xv[idx], resid[idx])) ** 2
-    V11 = G / (G - 1) * tsum
-    se = float(np.sqrt(V11))
-    log(f"  {variant}: M3(sparse)={float(b[1]):.4f} se={se:.4f}")
-    return [_row(variant, "M3", float(b[1]), se, "Poisson(PPML)", n, G, True, "",
-                 "M3 via sparse L-BFGS + partitioned sandwich; same Poisson-FE MLE.")]
+
+def fit_m3_sparse(panel, variant):
+    """M3 for large panels via the exact concentrated estimator (ppml_two_way_fe)."""
+    b, se, n, G = ppml_two_way_fe(panel)
+    log(f"  {variant}: M3(exact two-way FE)={b:.4f} se={se:.4f}")
+    return [_row(variant, "M3", b, se, "Poisson(PPML)", n, G, True, "",
+                 "M3 via exact two-way FE Poisson (fixed effects concentrated out); "
+                 "same Poisson-FE MLE.")]

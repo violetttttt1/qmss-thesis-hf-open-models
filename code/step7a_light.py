@@ -55,7 +55,7 @@ def fit_m1_m2(panel, extra_cols, variant):
                      "ci95_low": lo, "ci95_high": hi, "IRR": float(np.exp(b)),
                      "IRR_ci95_low": float(np.exp(lo)), "IRR_ci95_high": float(np.exp(hi)),
                      "converged": converged, "n_obs": n, "n_bases": n_bases,
-                     "extra_controls": ",".join(extra_cols)})
+                     "extra_controls": ",".join(extra_cols), "note": ""})
 
     base = panel[["log_cum_prev"] + list(extra_cols)].astype(np.float32)
     X1 = sm.add_constant(base)

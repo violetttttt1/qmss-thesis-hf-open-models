@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 7c: Poisson FE (M3) via L-BFGS for the two large variants.
+"""Step 7c: Poisson FE (M3) for the two large variants (exact two-way FE solver).
 
 Same estimator as step7b (Poisson PML + base FE + month FE, clustered SEs by base),
 but optimized with L-BFGS-B instead of IRLS: IRLS's per-iteration QR on 1700+
@@ -41,56 +41,11 @@ def month_dummies(panel: pd.DataFrame):
 
 
 def fit_pois_lbfgs(panel: pd.DataFrame):
-    y = panel["new_deriv"].to_numpy(dtype=np.float64)
-    groups = panel["base_id"].astype("category").cat.codes.to_numpy()
-    G = int(groups.max()) + 1
-    base = panel[["log_cum_prev"]].astype(np.float32)
-    Xb = pd.get_dummies(panel["base_id"], prefix="b", drop_first=True, dtype=np.float32)
-    X = np.ascontiguousarray(
-        np.column_stack([np.ones(len(panel), dtype=np.float32),
-                         base.to_numpy(),
-                         Xb.to_numpy(), month_dummies(panel).to_numpy()]),
-        dtype=np.float64)
-    del Xb
-    n, p = X.shape
-    log(f"  L-BFGS design: {n:,} x {p:,}")
-    Xt = X.T  # p x n
-
-    def nll(b):
-        eta = np.clip(X @ b, -30, 30)
-        mu = np.exp(eta)
-        return float(np.sum(mu - y * eta))
-
-    def grad(b):
-        eta = np.clip(X @ b, -30, 30)
-        mu = np.exp(eta)
-        return (Xt @ (mu - y)).astype(np.float64)
-
-    b0 = np.zeros(p)
-    # warm start: no-FE poisson coefs for const + log_cum_prev
-    import statsmodels.api as sm
-    m0 = sm.GLM(y, sm.add_constant(base), family=sm.families.Poisson()).fit(disp=0)
-    b0[0], b0[1] = m0.params["const"], m0.params["log_cum_prev"]
-    res = minimize(nll, b0, jac=grad, method="L-BFGS-B",
-                   options={"maxiter": 500, "ftol": 1e-10, "gtol": 1e-7})
-    log(f"  L-BFGS: success={res.success} nit={res.nit} nll={res.fun:.1f}")
-    b = res.x
-    eta = np.clip(X @ b, -30, 30)
-    mu = np.exp(eta)
-    # bread = (X'WX)^{-1}
-    XtWX = (Xt * mu) @ X
-    bread = np.linalg.inv(XtWX)
-    # meat: sum_g score_g score_g'
-    resid = y - mu
-    meat = np.zeros((p, p))
-    for g in range(G):
-        idx = groups == g
-        s = Xt[:, idx] @ resid[idx]
-        meat += np.outer(s, s)
-    meat *= G / (G - 1)
-    V = bread @ meat @ bread
-    se = float(np.sqrt(V[1, 1]))
-    return float(b[1]), se, n, G
+    """Kept under its old name. Now uses the exact two-way FE estimator in
+    fu_common.ppml_two_way_fe: the old L-BFGS fit (maxiter 500) stopped before
+    convergence on the R1 panel (-0.0548 there vs the exact -0.0526)."""
+    from fu_common import ppml_two_way_fe
+    return ppml_two_way_fe(panel)
 
 
 def main():
@@ -111,7 +66,7 @@ def main():
            "IRR": float(np.exp(b)), "IRR_ci95_low": float(np.exp(lo)),
            "IRR_ci95_high": float(np.exp(hi)), "converged": True,
            "n_obs": n, "n_bases": G, "extra_controls": "",
-           "note": "M3 via L-BFGS (IRLS infeasible: 1700+ dummies OOM); same Poisson-FE MLE."}
+           "note": "M3 via exact two-way FE Poisson (IRLS infeasible: 1700+ dummies OOM); same Poisson-FE MLE."}
     out_csv = OUT / "robustness_table.csv"
     pd.DataFrame([row]).to_csv(out_csv, mode="a", header=not out_csv.exists(), index=False)
     log(f"M3 {which}: coef={b:.4f} se={se:.4f} p={row['p_value']:.3g} -> appended")

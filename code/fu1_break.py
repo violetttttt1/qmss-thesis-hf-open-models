@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 OUT = Path(os.environ.get("HF_PANEL_OUT", "output"))
 LOG = OUT / "filter_audit_log.txt"
 FIG = OUT / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
 
 
 def log(msg: str):

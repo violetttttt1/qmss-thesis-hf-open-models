@@ -27,6 +27,7 @@ SEED = 20261007
 np.random.seed(SEED)
 OUT = Path(os.environ.get("HF_PANEL_OUT", "output"))
 FIG = OUT / "figures"
+FIG.mkdir(parents=True, exist_ok=True)
 LOG = OUT / "filter_audit_log.txt"
 
 plt.rcParams.update({

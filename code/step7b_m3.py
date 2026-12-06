@@ -84,7 +84,7 @@ def main():
            "p_value": float(2 * norm.sf(abs(z))), "ci95_low": lo, "ci95_high": hi,
            "IRR": float(np.exp(b)), "IRR_ci95_low": float(np.exp(lo)),
            "IRR_ci95_high": float(np.exp(hi)), "converged": True,
-           "n_obs": n, "n_bases": n_bases, "extra_controls": ",".join(extra)}
+           "n_obs": n, "n_bases": n_bases, "extra_controls": ",".join(extra), "note": ""}
     out_csv = OUT / "robustness_table.csv"
     pd.DataFrame([row]).to_csv(out_csv, mode="a", header=not out_csv.exists(), index=False)
     log(f"M3 {variant}: coef={b:.4f} se={se:.4f} p={row['p_value']:.3g} -> appended")
