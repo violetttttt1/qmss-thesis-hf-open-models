@@ -116,7 +116,7 @@ relations excluded). Top-1% base count uses ceil(0.01 × n_bases).
   (NameError); the KS values above are the fitted `D` attribute from the Fit
   object (same quantity, computed during fitting).
 - PAFit: **completed via PAFit_oneshot** (`extensions/ext_pafit_oneshot_summary.csv`;
-  script `scripts/thesis_pafit_oneshot.R`). History: the full `joint_estimate`
+  script `code/thesis_pafit_oneshot.R`). History: the full `joint_estimate`
   (alpha + per-node fitness) ran 35 min and was killed by a runtime restart
   (which also wiped the first R install); per the follow-up instruction, the
   one-snapshot estimator was used instead. Input: the same dated edgelist
@@ -124,18 +124,20 @@ relations excluded). Top-1% base count uses ceil(0.01 × n_bases).
   full snapshot; edge direction derivative → base). PAFit_oneshot ignores
   timestamps and estimates the attachment function nonparametrically from the
   final snapshot (defaults M=10, S=5, loop=5, G=1000; runtime 6,886 s).
-  **Result: attachment exponent alpha = 1.034, 95% CI [0.982, 1.086]** —
+  First run (October 2026): alpha = 1.034, 95% CI [0.982, 1.086] —
   statistically indistinguishable from linear preferential attachment
-  (alpha = 1). (The package's no-s.d.-correction variant gives 1.30
+  (alpha = 1). (The package's no-s.d.-correction variant gave 1.30
   [1.22, 1.38].) Reading: the cross-sectional attachment kernel is ~linear in
   current degree — consistent with the strong between-base pattern (M1/M2)
   and the power-law-ish degree distribution; it is a snapshot-level statement
   and does not speak to within-base dynamics, so it complements rather than
-  contradicts the M3 null. Housekeeping note: the estimation itself
-  completed; the wrapper script's last step (building the summary CSV from a
-  `var_alpha` field that oneshot results do not have) errored, so the RDS was
-  not saved and the CSV values are transcribed verbatim from
-  `pafit_oneshot_stdout.log`; the script has been fixed for future runs.
+  contradicts the M3 null. Housekeeping note: in the October run the estimation completed but the
+  wrapper failed while building the summary CSV, so the RDS was not saved and
+  those values exist only in pafit_oneshot_stdout.log. The fixed script was
+  rerun on 2026-12-07 (R 4.3.3, PAFit 1.2.11, 8,498 s) and saved its output
+  directly: alpha = 1.023, 95% CI [0.971, 1.075]; no-s.d. variant 1.321
+  [1.241, 1.401]. PAFit_oneshot uses simulated networks, so reruns differ
+  slightly even with the same seed. The thesis reports the December run.
 - Live Hub check (`ext_live_hub_check30.csv`): 30 main bases sampled with seed
   20261007; counts taken 2026-10-22 via exactly the requested call,
   `HfApi().list_models(filter="base_model:finetune:<id>")`, iterated to
