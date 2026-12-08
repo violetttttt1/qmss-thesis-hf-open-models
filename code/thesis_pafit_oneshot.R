@@ -32,11 +32,11 @@ print(summary(result))
 str(result)
 
 get_no_sd <- function(r) {
-  v <- tryCatch(r$estimate_result$alpha_no_sd, error = function(e) NULL)
+  v <- tryCatch(r$detail_result$final_result$alpha_no_sd, error = function(e) NULL)
   if (is.null(v)) NA_real_ else as.numeric(v)
 }
 get_no_sd_ci <- function(r) {
-  v <- tryCatch(r$estimate_result$regress_result_no_sd$ci, error = function(e) NULL)
+  v <- tryCatch(r$detail_result$final_result$regress_result_no_sd$ci, error = function(e) NULL)
   if (is.null(v)) c(NA_real_, NA_real_) else as.numeric(v)
 }
 ci_no_sd <- get_no_sd_ci(result)

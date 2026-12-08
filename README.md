@@ -157,15 +157,14 @@ Figure data CSVs sit next to the tables with matching names
    only) are stored as `relation_type = "plain"` (22,907 links) and never
    enter the fine-tune panel.
 3. **PAFit was run with `PAFit_oneshot` only** — the nonparametric
-   attachment-function estimator for a single snapshot (alpha = 1.034, 95%
-   CI [0.982, 1.086]). It does **not** estimate node fitness; the joint
+   attachment-function estimator for a single snapshot (alpha = 1.023, 95%
+   CI [0.971, 1.076]). It does **not** estimate node fitness; the joint
    temporal estimator did not complete at this network size (190,128 nodes).
-   In the October 2026 run the estimation finished but the script failed
-   while writing its summary, so the values in
-   `ext_pafit_oneshot_summary.csv` were copied from
-   `output/logs/pafit_oneshot_stdout.log`. The script has since been fixed to
-   save its result before the summary step; a rerun (about 2 hours) will
-   write the summary file directly.
+   The script was rerun on 2026-12-07 with R 4.3.3 and PAFit 1.2.11 (8,498 s) and
+   saved its output directly: alpha = 1.023 (95% CI 0.971, 1.076); no-SD variant
+   1.321 (1.24, 1.40). PAFit_oneshot uses simulated networks, so reruns differ
+   slightly even with the same seed; the October 2026 run (log only) gave 1.034
+   (0.982, 1.086). The thesis reports the December run.
 4. **The snapshot only contains models with model cards** (that is what the
    source dataset collects). Live-Hub fine-tune counts for the same bases
    are typically higher (median ratio 1.47 in a 30-base check).
